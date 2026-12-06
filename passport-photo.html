@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixora - Passport Photo Maker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fc;color:#20243a}
+header{background:#fff;padding:17px 6%;box-shadow:0 2px 12px #0001}
+header a{font-size:25px;font-weight:bold;color:#6254df;text-decoration:none}
+main{max-width:850px;margin:35px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 25px #0000000b}
+h1{text-align:center;color:#5145c9}
+p{text-align:center;color:#777}
+label{display:block;font-weight:bold;margin:18px 0 8px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px}
+button{padding:13px 18px;border:0;border-radius:8px;background:#6254df;color:white;font-weight:bold;cursor:pointer;margin:7px 4px 0 0}
+button:hover{background:#493bc1}
+.secondary{background:#e9e7ff;color:#5145c9}
+.preview{text-align:center;margin:25px 0}
+canvas{max-width:100%;border:1px solid #ddd;background:white}
+.actions{text-align:center}
+.small{font-size:13px;color:#777}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+<header><a href="index.html">✦ Pixora</a></header>
+<main>
+<div class="card">
+<h1>Passport Photo Maker</h1>
+<p>Upload your photo, choose a size and download your passport photo.</p>
+
+<label>1. Choose your photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<label>2. Select photo size</label>
+<select id="size">
+<option value="35,45">35 × 45 mm</option>
+<option value="25,35">25 × 35 mm</option>
+<option value="40,50">40 × 50 mm</option>
+<option value="51,51">51 × 51 mm (2 × 2 inch)</option>
+</select>
+
+<label>3. Adjust zoom</label>
+<input type="range" id="zoom" min="1" max="3" step=".05" value="1">
+<p class="small">Use the slider to zoom into your photo. Cropping is centered.</p>
+
+<div class="preview">
+<h3>Photo Preview</h3>
+<canvas id="preview" width="413" height="531"></canvas>
+</div>
+
+<div class="actions">
+<button id="download" disabled>Download Photo JPG</button>
+<button id="sheet" class="secondary" disabled>Download A4 Sheet</button>
+<button id="print" class="secondary" disabled>Print Photo</button>
+</div>
+<p class="small">Your photo is processed in your browser.</p>
+</div>
+</main>
+<footer>© 2026 Pixora. All rights reserved.</footer>
+
+<script>
+const photo=document.getElementById('photo');
+const size=document.getElementById('size');
+const zoom=document.getElementById('zoom');
+const canvas=document.getElementById('preview');
+const ctx=canvas.getContext('2d');
+const download=document.getElementById('download');
+const sheet=document.getElementById('sheet');
+const printBtn=document.getElementById('print');
+
+let img=null;
+let ready=false;
+
+function render(){
+if(!img)return;
+
+const parts=size.value.split(',').map(Number);
+const ratio=parts[0]/parts[1];
+
+const height=600;
+const width=Math.round(height*ratio);
+
+canvas.width=width;
+canvas.height=height;
+
+ctx.fillStyle='white';
+ctx.fillRect(0,0,width,height);
+
+const scale=Math.max(width/img.width,height/img.height)*Number(zoom.value);
+const w=img.width*scale;
+const h=img.height*scale;
+
+ctx.drawImage(img,(width-w)/2,(height-h)/2,w,h);
+ready=true;
+download.disabled=false;
+sheet.disabled=false;
+printBtn.disabled=false;
+}
+
+photo.addEventListener('change',()=>{
+const file=photo.files[0];
+if(!file)return;
+
+if(!file.type.startsWith('image/')){
+alert('Please select an image.');
+return;
+}
+
+if(file.size>20*1024*1024){
+alert('Please choose an image smaller than 20 MB.');
+return;
+}
+
+const url=URL.createObjectURL(file);
+const image=new Image();
+
+image.onload=()=>{
+img=image;
+zoom.value=1;
+render();
+URL.revokeObjectURL(url);
+};
+
+image.onerror=()=>{
+alert('Could not open this image.');
+URL.revokeObjectURL(url);
+};
+
+image.src=url;
+});
+
+size.addEventListener('change',render);
+zoom.addEventListener('input',render);
+
+download.addEventListener('click',()=>{
+if(!ready)return;
+const a=document.createElement('a');
+a.download='pixora-passport-photo.jpg';
+a.href=canvas.toDataURL('image/jpeg',.95);
+a.click();
+});
+
+sheet.addEventListener('click',()=>{
+if(!ready)return;
+
+const page=document.createElement('canvas');
+page.width=2480;
+page.height=3508;
+
+const p=page.getContext('2d');
+p.fillStyle='white';
+p.fillRect(0,0,page.width,page.height);
+
+const gap=35;
+const photoWidth=413;
+const photoHeight=600;
+const cols=5;
+const rows=5;
+
+for(let r=0;r<rows;r++){
+for(let c=0;c<cols;c++){
+const x=gap+c*(photoWidth+gap);
+const y=gap+r*(photoHeight+gap);
+if(x+photoWidth<=page.width&&y+photoHeight<=page.height){
+p.drawImage(canvas,x,y,photoWidth,photoHeight);
+p.strokeStyle='#cccccc';
+p.strokeRect(x,y,photoWidth,photoHeight);
+}
+}
+}
+
+const a=document.createElement('a');
+a.download='pixora-passport-photo-sheet.jpg';
+a.href=page.toDataURL('image/jpeg',.95);
+a.click();
+});
+
+printBtn.addEventListener('click',()=>{
+if(!ready)return;
+const data=canvas.toDataURL('image/jpeg',.95);
+const w=window.open('','_blank');
+
+if(!w){
+alert('Please allow pop-ups to print.');
+return;
+}
+
+w.document.write(`
+<html><head><title>Pixora Photo</title>
+<style>
+@page{size:A4;margin:20mm}
+body{text-align:center;margin:0;padding:20px}
+img{max-width:100%;height:100mm;object-fit:contain}
+</style></head>
+<body><img src="${data}">
+<script>window.onload=()=>window.print();<\/script>
+</body></html>`);
+w.document.close();
+});
+</script>
+</body>
+</html>

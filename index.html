@@ -1,133 +1,120 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Pixora - Your all-in-one digital workstation. Free online tools, document services and business management.">
-<title>Pixora - Your Digital Workstation</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pixora — your digital workstation for image, PDF, document and business tools.">
+<title>Pixora — Your Digital Workstation</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f7f8fc;color:#172033;line-height:1.6}
-header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px #0000000b;position:sticky;top:0;z-index:10}
-.logo{font-size:27px;font-weight:800;color:#6254df;text-decoration:none}
-nav{display:flex;align-items:center;gap:25px}
-nav a{text-decoration:none;color:#394258;font-weight:600;font-size:14px}
-nav a:hover{color:#6254df}
-.btn{display:inline-block;background:#6254df;color:white;padding:12px 23px;border-radius:9px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
-.btn:hover{background:#493bc1}
-.hero{text-align:center;padding:95px 20px 85px;background:linear-gradient(135deg,#eef0ff,#f8efff)}
-.hero .tag{display:inline-block;background:#e2ddff;color:#5544c9;padding:7px 16px;border-radius:30px;font-size:13px;font-weight:bold}
-.hero h1{font-size:50px;line-height:1.2;margin:24px auto;max-width:750px}
-.hero h1 span{color:#6254df}
-.hero p{color:#687187;max-width:620px;margin:0 auto 28px;font-size:17px}
-.section{padding:65px 7%}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:31px;margin-bottom:8px}
-.section-title p{color:#788095}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:white;padding:27px;border-radius:15px;border:1px solid #e9eaf2;transition:.2s}
-.card:hover{transform:translateY(-5px);box-shadow:0 10px 30px #20205012}
-.card .emoji{font-size:33px}
-.card h3{font-size:18px;margin:13px 0 7px}
-.card p{font-size:14px;color:#778096}
-.card a{display:inline-block;margin-top:16px;color:#6254df;text-decoration:none;font-weight:bold;font-size:14px}
-.business{background:#eeedff}
-.business .card{border:0}
-.cta{text-align:center;background:#6254df;color:white;padding:65px 20px}
-.cta h2{font-size:30px;margin-bottom:10px}
-.cta p{margin-bottom:22px;color:#e6e2ff}
-.cta .btn{background:white;color:#6254df}
-footer{background:#151a2c;color:#b9bfd0;padding:35px 7%;text-align:center}
-footer strong{color:white;font-size:22px}
-footer p{font-size:13px;margin-top:10px}
-footer a{color:#c8c4ff;text-decoration:none;margin:0 9px;font-size:13px}
-@media(max-width:750px){
-header{padding:15px 5%;flex-wrap:wrap}
-nav{gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px;width:100%}
-nav a{font-size:12px}
-.hero{padding:65px 18px}
-.hero h1{font-size:35px}
-.grid{grid-template-columns:1fr}
-.section{padding:48px 5%}
-.section-title h2{font-size:26px}
-}
+:root{--bg:#f5f7ff;--ink:#17213b;--muted:#68738c;--brand:#635bff;--brand2:#16b8a6;--line:#e5e9f4;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.logo{font-size:25px;font-weight:850;letter-spacing:-1px;color:var(--brand)}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-weight:650}nav a:hover{color:var(--brand)}
+.hero{max-width:1160px;margin:28px auto 22px;padding:55px 28px;border-radius:26px;background:linear-gradient(120deg,#25235f,#635bff 58%,#17bca9);color:white;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;font-size:220px;right:8%;top:-65px;opacity:.12}.hero h1{font-size:clamp(35px,6vw,58px);line-height:1.05;margin:0 0 14px;max-width:650px}.hero p{max-width:610px;color:#e6e7ff;font-size:17px}.hero a,.btn{display:inline-block;background:#fff;color:#3731a5;border:0;border-radius:11px;padding:11px 17px;text-decoration:none;font-weight:750;cursor:pointer}.wrap{max-width:1160px;margin:30px auto;padding:0 22px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 16px}.section-title h2{margin:0;font-size:25px}.section-title p{margin:4px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.tool{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 20px #27356b08;min-height:155px}.tool .ico{font-size:27px}.tool h3{margin:9px 0 4px;font-size:17px}.tool p{margin:0 0 14px;color:var(--muted);font-size:13px}.tool button{border:0;background:#efefff;color:#5149e8;border-radius:9px;padding:9px 12px;font-weight:750;cursor:pointer}.tool button:hover{background:#dedcff}.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:20px 0;box-shadow:0 8px 28px #27356b0b}.panel.active{display:block}.panel h2{margin:0 0 4px}.hint{color:var(--muted);margin:0 0 18px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}.field{margin:10px 0}.field label{display:block;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #dce1ee;border-radius:9px;font:inherit;background:#fff}.field textarea{min-height:100px}.action{background:var(--brand);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:750;cursor:pointer;margin:5px 5px 5px 0}.secondary{background:#edf0f8;color:#26304a}.result{margin-top:13px;padding:12px;background:#f1f7ff;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.preview{max-width:100%;max-height:330px;display:block;margin:12px 0;border-radius:10px}.close{float:right;background:#f0f1f7;border:0;border-radius:8px;padding:7px 10px;cursor:pointer}footer{text-align:center;color:var(--muted);padding:35px 15px;margin-top:45px;border-top:1px solid var(--line)}.note{font-size:13px;color:var(--muted)}.pill{display:inline-block;background:#e8fbf7;color:#087d70;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}
+@media(max-width:650px){.nav{align-items:flex-start;flex-direction:column}.hero{margin:15px 12px;padding:38px 22px}.wrap{padding:0 13px}.section-title{display:block}}
 </style>
 </head>
 <body>
-
-<header>
-<a class="logo" href="#">✦ Pixora</a>
-<nav>
-<a href="#home">Home</a>
-<a href="#tools">Tools</a>
-<a href="#documents">Documents</a>
-<a href="#business">Business</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
-
-<section class="hero" id="home">
-<span class="tag">✦ ALL-IN-ONE DIGITAL PLATFORM</span>
-<h1>Your Digital Workstation <span>Starts Here.</span></h1>
-<p>Everything you need in one place. Create documents, edit images, use smart online tools and manage your business easily.</p>
-<a class="btn" href="#tools">Explore Tools →</a>
-</section>
-
-<section class="section" id="tools">
-<div class="section-title">
-<h2>Explore Online Tools</h2>
-<p>Simple and useful tools for your everyday digital work.</p>
-</div>
+<header><div class="nav"><a class="logo" href="#" style="text-decoration:none">✦ Pixora</a><nav><a href="#tools">Tools</a><a href="#documents">Documents</a><a href="#business">Business</a><a href="#contact">Contact</a></nav></div></header>
+<section class="hero"><h1>Your Digital Workstation</h1><p>Simple online tools for photos, PDFs, documents and everyday business tasks — all in one place.</p><a href="#tools">Explore all tools ↓</a></section>
+<main class="wrap">
+<div class="section-title" id="tools"><div><h2>Image & Photo Tools</h2><p>Prepare, resize and manage your images easily.</p></div><span class="pill">Free tools</span></div>
 <div class="grid">
-<div class="card"><div class="emoji">📸</div><h3>Passport Photo Maker</h3><p>Create passport-size photos and print sheets easily.</p><a href="#contact">Explore Tool →</a></div>
-<div class="card"><div class="emoji">🖼️</div><h3>Image Compressor</h3><p>Reduce image file size while maintaining quality.</p><a href="#contact">Explore Tool →</a></div>
-<div class="card"><div class="emoji">📐</div><h3>Image Resizer</h3><p>Resize images with your preferred dimensions.</p><a href="#contact">Explore Tool →</a></div>
-<div class="card"><div class="emoji">📄</div><h3>Image to PDF</h3><p>Convert your images into PDF documents.</p><a href="#contact">Explore Tool →</a></div>
-<div class="card"><div class="emoji">✂️</div><h3>PDF Split & Merge</h3><p>Split PDF pages or combine multiple files.</p><a href="#contact">Explore Tool →</a></div>
-<div class="card"><div class="emoji">🔳</div><h3>QR Code Generator</h3><p>Create QR codes for links and information.</p><a href="#contact">Explore Tool →</a></div>
+<div class="tool"><div class="ico">🪪</div><h3>Passport Photo Maker</h3><p>Create passport-size photos and print sheets.</p><button onclick="location.href='passport-photo.html'">Open tool ↗</button></div>
+<div class="tool"><div class="ico">🗜️</div><h3>Image Compressor</h3><p>Reduce image file size in your browser.</p><button onclick="openTool('compress')">Open tool</button></div>
+<div class="tool"><div class="ico">📐</div><h3>Image Resizer</h3><p>Change image width and height.</p><button onclick="openTool('resize')">Open tool</button></div>
+<div class="tool"><div class="ico">🎨</div><h3>Background Remover</h3><p>Background removal service connection.</p><button onclick="openTool('background')">Open tool</button></div>
+<div class="tool"><div class="ico">📄</div><h3>Image to PDF</h3><p>Convert an image into a PDF document.</p><button onclick="openTool('imgpdf')">Open tool</button></div>
+<div class="tool"><div class="ico">✍️</div><h3>Signature Maker</h3><p>Draw and download your signature.</p><button onclick="openTool('signature')">Open tool</button></div>
 </div>
-</section>
-
-<section class="section" id="documents">
-<div class="section-title">
-<h2>Document Services</h2>
-<p>Make your important documents with ease.</p>
-</div>
+<div class="section-title"><div><h2>PDF Tools</h2><p>Useful PDF tasks right from your browser.</p></div></div>
 <div class="grid">
-<div class="card"><div class="emoji">🧾</div><h3>Professional CV Maker</h3><p>Create professional resumes for job applications.</p><a href="#contact">Explore Service →</a></div>
-<div class="card"><div class="emoji">🪪</div><h3>ID Card Maker</h3><p>Prepare ID card layouts for printing.</p><a href="#contact">Explore Service →</a></div>
-<div class="card"><div class="emoji">📝</div><h3>A4 Document Maker</h3><p>Prepare and organize A4-size documents.</p><a href="#contact">Explore Service →</a></div>
+<div class="tool"><div class="ico">🧩</div><h3>PDF Merge</h3><p>Combine multiple PDF files.</p><button onclick="openTool('merge')">Open tool</button></div>
+<div class="tool"><div class="ico">✂️</div><h3>PDF Split</h3><p>Extract a page range from a PDF.</p><button onclick="openTool('split')">Open tool</button></div>
+<div class="tool"><div class="ico">📦</div><h3>PDF Compressor</h3><p>Basic PDF re-save/optimization.</p><button onclick="openTool('pdfcompress')">Open tool</button></div>
+<div class="tool"><div class="ico">🖼️</div><h3>PDF to Image</h3><p>Convert PDF pages to images.</p><button onclick="openTool('pdfimage')">Open tool</button></div>
 </div>
-</section>
-
-<section class="section business" id="business">
-<div class="section-title">
-<h2>Business Management</h2>
-<p>Organize your daily business activities in one place.</p>
-</div>
+<div class="section-title" id="documents"><div><h2>Document & Everyday Tools</h2><p>Create simple documents and calculate everyday values.</p></div></div>
 <div class="grid">
-<div class="card"><div class="emoji">👥</div><h3>Customer Management</h3><p>Keep customer information organized.</p></div>
-<div class="card"><div class="emoji">📊</div><h3>Business Dashboard</h3><p>View daily work, income and expenses.</p></div>
-<div class="card"><div class="emoji">👨‍💻</div><h3>Staff Management</h3><p>Organize staff and their work activities.</p></div>
+<div class="tool"><div class="ico">📃</div><h3>CV Maker</h3><p>Build and print a simple CV.</p><button onclick="openTool('cv')">Open tool</button></div>
+<div class="tool"><div class="ico">🪪</div><h3>ID Card Maker</h3><p>Create a basic printable ID card.</p><button onclick="openTool('idcard')">Open tool</button></div>
+<div class="tool"><div class="ico">📑</div><h3>A4 Document Maker</h3><p>Write and print an A4 page.</p><button onclick="openTool('a4')">Open tool</button></div>
+<div class="tool"><div class="ico">✍️</div><h3>Word Counter</h3><p>Count words, characters and lines.</p><button onclick="openTool('words')">Open tool</button></div>
+<div class="tool"><div class="ico">🔳</div><h3>QR Code Generator</h3><p>Create a QR code from text or a link.</p><button onclick="openTool('qr')">Open tool</button></div>
+<div class="tool"><div class="ico">🔐</div><h3>Password Generator</h3><p>Generate a random strong password.</p><button onclick="openTool('password')">Open tool</button></div>
+<div class="tool"><div class="ico">🎂</div><h3>Age Calculator</h3><p>Calculate age from date of birth.</p><button onclick="openTool('age')">Open tool</button></div>
+<div class="tool"><div class="ico">📏</div><h3>Unit Converter</h3><p>Convert common units.</p><button onclick="openTool('unit')">Open tool</button></div>
 </div>
-</section>
-
-<section class="cta" id="contact">
-<h2>Make Your Digital Work Easier</h2>
-<p>Welcome to Pixora — Your Digital Workstation.</p>
-<a class="btn" href="mailto:contact@pixora.com">Contact Us</a>
-</section>
-
-<footer>
-<strong>✦ Pixora</strong>
-<p>Your Digital Workstation</p>
-<p>© <span id="year"></span> Pixora. All rights reserved.</p>
-<p><a href="#home">Home</a><a href="#tools">Tools</a><a href="#documents">Documents</a><a href="#contact">Contact</a></p>
-</footer>
-
+<div class="section-title" id="business"><div><h2>Business Management</h2><p>Simple local demo tools for small business records.</p></div><span class="pill">Single-device demo</span></div>
+<div class="grid">
+<div class="tool"><div class="ico">👥</div><h3>Customer Management</h3><p>Save customer names and contact details on this device.</p><button onclick="openTool('customers')">Open tool</button></div>
+<div class="tool"><div class="ico">💰</div><h3>Income & Expense</h3><p>Record income and expenses on this device.</p><button onclick="openTool('finance')">Open tool</button></div>
+<div class="tool"><div class="ico">🧑‍💼</div><h3>Staff Management</h3><p>Keep a basic staff list on this device.</p><button onclick="openTool('staff')">Open tool</button></div>
+<div class="tool"><div class="ico">📊</div><h3>Business Dashboard</h3><p>View totals from your saved demo records.</p><button onclick="openTool('dashboard')">Open tool</button></div>
+</div>
+<section id="panel" class="panel"><button class="close" onclick="closeTool()">✕ Close</button><div id="toolContent"></div></section>
+<div class="section-title" id="contact"><div><h2>About Pixora</h2><p>Pixora is your digital workstation for useful everyday tasks.</p></div></div>
+<p class="note">Privacy: image and text tools process files in your browser where supported. Business demo records are stored in this browser's local storage and are not synced to other devices. Do not use this demo for confidential or sensitive records. Background removal requires an AI service and is not active until connected. PDF tools depend on third-party open-source browser libraries loaded from their CDNs.</p>
+<p>Contact: <a href="mailto:hello@pixora.example">Contact Pixora</a></p>
+</main>
+<footer>© <span id="year"></span> Pixora. Your Digital Workstation.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();
+function panel(title,desc,body){$('panel').classList.add('active');$('toolContent').innerHTML=`<h2>${title}</h2><p class="hint">${desc}</p>${body}`;$('panel').scrollIntoView({behavior:'smooth',block:'start'});}
+function closeTool(){$('panel').classList.remove('active');$('toolContent').innerHTML='';}
+function fileField(id,label,accept='*/*',multiple=false){return `<div class="field"><label>${label}</label><input id="${id}" type="file" accept="${accept}" ${multiple?'multiple':''}></div>`}
+function btn(text,fn){return `<button class="action" onclick="${fn}">${text}</button>`}
+function openTool(t){
+const tools={
+compress:()=>panel('Image Compressor','Choose an image, adjust quality and download the smaller image.',`${fileField('imfile','Choose image','image/*')}<div class="field"><label>Quality: <span id="qv">75%</span></label><input id="quality" type="range" min="10" max="95" value="75" oninput="qv.textContent=this.value+'%'"></div>${btn('Compress & Download','compressImage()')}<div id="imresult" class="result">No image selected.</div>`),
+resize:()=>panel('Image Resizer','Set new image dimensions and download.',`${fileField('rsfile','Choose image','image/*')}<div class="fields"><div class="field"><label>Width (px)</label><input id="rw" type="number" value="800"></div><div class="field"><label>Height (px)</label><input id="rh" type="number" value="800"></div></div><label><input type="checkbox" id="keep" checked> Keep aspect ratio</label><br>${btn('Resize & Download','resizeImage()')}<div id="rsresult" class="result"></div>`),
+background:()=>panel('Background Remover','This tool needs an AI background-removal service. It is listed here, but automatic removal is not activated yet.','<div class="result">To enable real background removal, Pixora must be connected to an AI model/API. A normal browser-only script cannot reliably remove every photo background.</div>'),
+imgpdf:()=>panel('Image to PDF','Choose an image and create a PDF.',`${fileField('pdfimg','Choose image','image/*')}${btn('Create PDF','imageToPdf()')}<div id="pdfout" class="result"></div>`),
+signature:()=>panel('Signature Maker','Draw with your mouse or finger, then download.',`<canvas id="sig" width="800" height="260" style="width:100%;max-width:800px;border:1px solid #ccd2e2;border-radius:10px;touch-action:none;background:white"></canvas><br>${btn('Download Signature','downloadSignature()')} ${btn('Clear','clearSignature()')}`),
+merge:()=>panel('PDF Merge','Select two or more PDFs. They will be combined in the selected order.',`${fileField('pdffiles','Choose PDF files','application/pdf',true)}${btn('Merge PDFs','mergePdfs()')}<div id="pdfout" class="result"></div>`),
+split:()=>panel('PDF Split','Extract pages using page numbers, e.g. 1-3.',`${fileField('splitfile','Choose PDF','application/pdf')}<div class="field"><label>Pages</label><input id="pages" value="1-2"></div>${btn('Extract pages','splitPdf()')}<div id="pdfout" class="result"></div>`),
+pdfcompress:()=>panel('PDF Compressor','Re-saves the PDF structure. This may not reduce every PDF file.',`${fileField('pcfile','Choose PDF','application/pdf')}${btn('Optimize PDF','compressPdf()')}<div id="pdfout" class="result"></div>`),
+pdfimage:()=>panel('PDF to Image','Render the first page as a PNG image.',`${fileField('pifile','Choose PDF','application/pdf')}${btn('Convert first page','pdfToImage()')}<div id="pdfout" class="result"></div>`),
+cv:()=>panel('CV Maker','Fill in your details, then print or save as PDF.',`<div class="fields"><div class="field"><label>Full name</label><input id="cvname"></div><div class="field"><label>Phone</label><input id="cvphone"></div><div class="field"><label>Email</label><input id="cvemail"></div><div class="field"><label>Address</label><input id="cvaddress"></div></div><div class="field"><label>Career objective</label><textarea id="cvobjective"></textarea></div><div class="field"><label>Education</label><textarea id="cvedu"></textarea></div><div class="field"><label>Work experience</label><textarea id="cvwork"></textarea></div>${btn('Preview CV','makeCV()')}<div id="cvout" class="result"></div>`),
+idcard:()=>panel('ID Card Maker','Create a simple printable ID card.',`<div class="fields"><div class="field"><label>Name</label><input id="idname"></div><div class="field"><label>ID number</label><input id="idnum"></div><div class="field"><label>Designation</label><input id="iddesign"></div><div class="field"><label>Organization</label><input id="idorg"></div></div>${btn('Create ID Card','makeID()')}<div id="idout" class="result"></div>`),
+a4:()=>panel('A4 Document Maker','Write your content and print it on A4 paper.',`<div class="field"><label>Document title</label><input id="a4title"></div><div class="field"><label>Content</label><textarea id="a4text" style="min-height:220px"></textarea></div>${btn('Print A4 document','printA4()')}`),
+words:()=>panel('Word Counter','Type or paste your text.',`<div class="field"><textarea id="wordtext" oninput="countWords()" placeholder="Write your text here..." style="min-height:180px"></textarea></div><div id="wordresult" class="result">Words: 0 · Characters: 0</div>`),
+qr:()=>panel('QR Code Generator','Enter text or a website link.',`<div class="field"><label>Text or URL</label><input id="qrtext" placeholder="https://example.com"></div>${btn('Generate QR','makeQR()')} ${btn('Download QR','downloadQR()')}<div id="qrcode" class="result"></div>`),
+password:()=>panel('Password Generator','Choose a length from 8 to 64.',`<div class="field"><label>Password length</label><input id="plen" type="number" min="8" max="64" value="16"></div><label><input id="psymbol" type="checkbox" checked> Include symbols</label><br>${btn('Generate password','makePassword()')}<div id="passout" class="result"></div>`),
+age:()=>panel('Age Calculator','Enter your date of birth.',`<div class="field"><label>Date of birth</label><input id="dob" type="date"></div>${btn('Calculate age','calcAge()')}<div id="ageout" class="result"></div>`),
+unit:()=>panel('Unit Converter','Convert length, weight or temperature.',`<div class="fields"><div class="field"><label>Category</label><select id="ucat"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option></select></div><div class="field"><label>Value</label><input id="uval" type="number" value="1"></div><div class="field"><label>From</label><select id="ufrom"><option>meter</option><option>kilometer</option><option>centimeter</option><option>mile</option><option>kg</option><option>gram</option><option>pound</option><option>celsius</option><option>fahrenheit</option></select></div><div class="field"><label>To</label><select id="uto"><option>kilometer</option><option>meter</option><option>centimeter</option><option>mile</option><option>gram</option><option>kg</option><option>pound</option><option>fahrenheit</option><option>celsius</option></select></div></div>${btn('Convert','convertUnit()')}<div id="uout" class="result"></div>`),
+customers:()=>recordTool('Customer Management','customers',[['name','Customer name'],['phone','Phone'],['note','Notes']]),
+staff:()=>recordTool('Staff Management','staff',[['name','Staff name'],['role','Role'],['phone','Phone']]),
+finance:()=>recordTool('Income & Expense','finance',[['type','Type (income or expense)'],['amount','Amount'],['note','Description']]),
+dashboard:()=>{let c=load('customers'),s=load('staff'),f=load('finance');let inc=f.filter(x=>x.type.toLowerCase()==='income').reduce((a,x)=>a+(+x.amount||0),0),exp=f.filter(x=>x.type.toLowerCase()==='expense').reduce((a,x)=>a+(+x.amount||0),0);panel('Business Dashboard','Summary of records saved in this browser.',`<div class="grid"><div class="tool"><h3>${c.length}</h3><p>Customers</p></div><div class="tool"><h3>${s.length}</h3><p>Staff</p></div><div class="tool"><h3>${inc.toFixed(2)}</h3><p>Income</p></div><div class="tool"><h3>${exp.toFixed(2)}</h3><p>Expenses</p></div><div class="tool"><h3>${(inc-exp).toFixed(2)}</h3><p>Balance</p></div></div><p class="note">These numbers come only from records saved on this device.</p>`)}
+};
+(tools[t]||tools.words)();
+}
+function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+function readImage(file){return new Promise((res,rej)=>{let im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=rej;im.src=u})}
+async function compressImage(){let f=$('imfile').files[0];if(!f)return alert('Choose an image first.');let im=await readImage(f),c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>{download(b,'pixora-compressed.jpg');$('imresult').textContent=`Original: ${(f.size/1024).toFixed(1)} KB · Compressed: ${(b.size/1024).toFixed(1)} KB`},'image/jpeg',+$('quality').value/100)}
+async function resizeImage(){let f=$('rsfile').files[0];if(!f)return alert('Choose an image.');let im=await readImage(f),w=Math.max(1,+$('rw').value),h=Math.max(1,+$('rh').value);if($('keep').checked){let r=Math.min(w/im.width,h/im.height);w=Math.round(im.width*r);h=Math.round(im.height*r)}let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);c.toBlob(b=>{download(b,'pixora-resized.jpg');$('rsresult').textContent=`Saved ${w} × ${h} pixels`},'image/jpeg',.9)}
+async function imageToPdf(){let f=$('pdfimg').files[0];if(!f)return alert('Choose an image.');let {PDFDocument}=PDFLib,p=await PDFDocument.create(),bytes=await f.arrayBuffer(),img=f.type==='image/png'?await p.embedPng(bytes):await p.embedJpg(bytes),page=p.addPage([595,842]),scale=Math.min(555/img.width,802/img.height);page.drawImage(img,{x:(595-img.width*scale)/2,y:(842-img.height*scale)/2,width:img.width*scale,height:img.height*scale});download(await p.save(),'pixora-image.pdf')}
+async function mergePdfs(){let fs=[...$('pdffiles').files];if(fs.length<2)return alert('Select at least two PDFs.');let out=await PDFLib.PDFDocument.create();for(let f of fs){let src=await PDFLib.PDFDocument.load(await f.arrayBuffer()),pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}download(await out.save(),'pixora-merged.pdf');$('pdfout').textContent='PDF files merged.'}
+async function splitPdf(){let f=$('splitfile').files[0];if(!f)return alert('Choose a PDF.');let src=await PDFLib.PDFDocument.load(await f.arrayBuffer()),ids=[];let parts=$('pages').value.split(',');for(let part of parts){let m=part.trim().match(/^(\\d+)(?:\\s*-\\s*(\\d+))?$/);if(!m)continue;let a=+m[1],b=+(m[2]||m[1]);for(let n=a;n<=b;n++)if(n>=1&&n<=src.getPageCount())ids.push(n-1)}if(!ids.length)return alert('Enter valid page numbers.');let out=await PDFLib.PDFDocument.create(),pages=await out.copyPages(src,[...new Set(ids)]);pages.forEach(p=>out.addPage(p));download(await out.save(),'pixora-pages.pdf');$('pdfout').textContent='Selected pages downloaded.'}
+async function compressPdf(){let f=$('pcfile').files[0];if(!f)return alert('Choose a PDF.');let p=await PDFLib.PDFDocument.load(await f.arrayBuffer()),b=await p.save({useObjectStreams:true});download(b,'pixora-optimized.pdf');$('pdfout').textContent=`Original ${(f.size/1024).toFixed(1)} KB · New ${(b.length/1024).toFixed(1)} KB. This basic re-save may not reduce size.`}
+async function pdfToImage(){let f=$('pifile').files[0];if(!f)return alert('Choose a PDF.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,page=await doc.getPage(1),vp=page.getViewport({scale:1.7}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;c.toBlob(b=>download(b,'pixora-page-1.png'));$('pdfout').textContent='First page converted.'}
+let drawing=false;function setupSig(){let c=$('sig');if(!c)return;let x=c.getContext('2d');x.lineWidth=4;x.lineCap='round';let pos=e=>{let r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}};c.onpointerdown=e=>{drawing=true;c.setPointerCapture(e.pointerId);let p=pos(e);x.beginPath();x.moveTo(p.x,p.y)};c.onpointermove=e=>{if(!drawing)return;let p=pos(e);x.lineTo(p.x,p.y);x.stroke()};c.onpointerup=()=>drawing=false;c.onpointercancel=()=>drawing=false}
+function downloadSignature(){$('sig').toBlob(b=>download(b,'pixora-signature.png'))}function clearSignature(){let c=$('sig');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function makeCV(){let esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let fields=['cvname','cvphone','cvemail','cvaddress','cvobjective','cvedu','cvwork'];let v=fields.map(id=>esc($(id).value));$('cvout').innerHTML=`<h2>${v[0]}</h2><p>${v[1]} · ${v[2]} · ${v[3]}</p><h3>Career Objective</h3><p>${v[4]}</p><h3>Education</h3><p>${v[5]}</p><h3>Work Experience</h3><p>${v[6]}</p><button class="action" onclick="window.print()">Print / Save PDF</button>`}
+function makeID(){$('idout').innerHTML=`<div style="border:2px solid #635bff;border-radius:15px;padding:22px;max-width:360px;text-align:center"><h2>${$('idorg').value}</h2><h3>${$('idname').value}</h3><p>${$('iddesign').value}</p><b>ID: ${$('idnum').value}</b></div><button class="action" onclick="window.print()">Print ID card</button>`}
+function printA4(){let w=window.open('','_blank');w.document.write(`<html><head><title>Pixora A4</title><style>@page{size:A4;margin:25mm}body{font:16px Arial;white-space:pre-wrap}h1{text-align:center}</style></head><body><h1>${$('a4title').value}</h1>${$('a4text').value}</body></html>`);w.document.close();w.print()}
+function countWords(){let s=$('wordtext').value.trim();$('wordresult').textContent=`Words: ${s?s.split(/\\s+/).length:0} · Characters: ${$('wordtext').value.length} · Characters (no spaces): ${$('wordtext').value.replace(/\\s/g,'').length} · Lines: ${$('wordtext').value?$('wordtext').value.split(/\\n/).length:0}`}
+function makeQR(){let t=$('qrtext').value;if(!t)return alert('Enter text or URL.');$('qrcode').innerHTML='';new QRCode($('qrcode'),{text:t,width:220,height:220})}
+function downloadQR(){let c=$('qrcode').querySelector('canvas');if(c)c.toBlob(b=>download(b,'pixora-qr.png'));else{let i=$('qrcode').querySelector('img');if(i){let a=document.createElement('a');a.href=i.src;a.download='pixora-qr.png';a.click()}}}
+function makePassword(){let n=Math.min(64,Math.max(8,+$('plen').value||16)),chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'+($('psymbol').checked?'!@#$%&*_-+=':'');let a=new Uint32Array(n);crypto.getRandomValues(a);let p=Array.from(a,x=>chars[x%chars.length]).join('');$('passout').innerHTML=`<b>${p}</b> <button class="action secondary" onclick="navigator.clipboard.writeText('${p}')">Copy</button>`}
+function calcAge(){let d=new Date($('dob').value),now=new Date();if(!$('dob').value||d>now)return $('ageout').textContent='Please enter a valid date of birth.';let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}$('ageout').textContent=`Age: ${y} years, ${m} months, ${day} days`}
+function convertUnit(){let cat=$('ucat').value,v=+$('uval').value,a=$('ufrom').value,b=$('uto').value,r;if(cat==='length'){let f={meter:1,kilometer:1000,centimeter:.01,mile:1609.344};if(!(a in f&&b in f))return $('uout').textContent='Choose length units for both fields.';r=v*f[a]/f[b]}else if(cat==='weight'){let f={kg:1,gram:.001,pound:.45359237};if(!(a in f&&b in f))return $('uout').textContent='Choose weight units for both fields.';r=v*f[a]/f[b]}else{if(!a.includes('elsius')&&!a.includes('ahrenheit')||!b.includes('elsius')&&!b.includes('ahrenheit'))return $('uout').textContent='Choose temperature units for both fields.';let c=a==='fahrenheit'?(v-32)*5/9:v;r=b==='fahrenheit'?c*9/5+32:c}$('uout').textContent=`${v} ${a} = ${Number(r.toFixed(6))} ${b}`}
+function load(k){try{return JSON.parse(localStorage.getItem('pixora_'+k)||'[]')}catch(e){return []}}
+function recordTool(title,key,fields){panel(title,'Records are saved only in this browser on this device.',`<div class="fields">${fields.map(([id,l])=>`<div class="field"><label>${l}</label><input id="rec_${id}"></div>`).join('')}</div>${btn('Save record',`saveRecord('${key}',${JSON.stringify(fields.map(x=>x[0]))})`)}<div id="records" class="result"></div>`);showRecords(key)}
+function saveRecord(key,ids){let o={};ids.forEach(id=>o[id]=$('rec_'+id).value);if(!Object.values(o).some(Boolean))return alert('Enter at least one value.');let a=load(key);a.push(o);localStorage.setItem('pixora_'+key,JSON.stringify(a));showRecords(key);ids.forEach(id=>$('rec_'+id).value='')}
+function showRecords(key){let a=load(key);let el=$('records');if(el)el.textContent=a.length?a.map((o,i)=>`${i+1}. ${Object.values(o).join(' · ')}`).join('\\n'):'No records saved yet.'}
+document.addEventListener('click',e=>{if(e.target.closest('button')&&$('sig'))setupSig()});
 </script>
-</body>
-</html>
+</body></html>

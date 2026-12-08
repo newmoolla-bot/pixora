@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>যোগাযোগ | Contact Pixora</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7ff;color:#17213b;font:16px/1.7 system-ui,Arial}header,main,footer{max-width:900px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}a{color:#5149e8}select{padding:9px;border:1px solid #ccd2e2;border-radius:8px}.card{background:white;padding:28px;border-radius:18px;box-shadow:0 5px 20px #27356b0b}h1{margin-top:0}footer{color:#68738c;text-align:center}
+</style></head><body>
+<header><a href="index.html">✦ Pixora</a><select id="lang" aria-label="Language"><option value="bn">বাংলা</option><option value="en">English</option><option value="hi">हिन्दी</option></select></header>
+<main><article class="card"><h1 id="title">যোগাযোগ করুন</h1><p id="p1">Pixora সম্পর্কে প্রশ্ন, মতামত বা কোনো টুলের সমস্যা জানাতে ইমেইল করুন:</p><p><a href="mailto:hello@pixora.example" id="email">hello@pixora.example</a></p><p id="p2">ইমেইল করার আগে নিচের ঠিকানাটি আপনার নিজের সক্রিয় যোগাযোগের ইমেইল দিয়ে পরিবর্তন করুন।</p><p><a href="index.html" id="home">হোম পেজে ফিরে যান</a></p></article></main>
+<footer>© <span id="year"></span> Pixora</footer>
+<script>
+const T={bn:["যোগাযোগ করুন","Pixora সম্পর্কে প্রশ্ন, মতামত বা কোনো টুলের সমস্যা জানাতে ইমেইল করুন:","ইমেইল করার আগে নিচের ঠিকানাটি আপনার নিজের সক্রিয় যোগাযোগের ইমেইল দিয়ে পরিবর্তন করুন।","হোম পেজে ফিরে যান"],en:["Contact us","For questions, feedback or problems with a Pixora tool, email us:","Before publishing, replace the address below with your own active contact email.","Back to home"],hi:["संपर्क करें","Pixora के बारे में सवाल, सुझाव या किसी टूल की समस्या के लिए ईमेल करें:","प्रकाशित करने से पहले नीचे दिए गए पते को अपने सक्रिय संपर्क ईमेल से बदलें।","होम पेज पर लौटें"]};
+function setLang(l){document.documentElement.lang=l;["title","p1","p2","home"].forEach((id,i)=>document.getElementById(id).textContent=T[l][i])}
+document.getElementById("lang").addEventListener("change",e=>setLang(e.target.value));document.getElementById("year").textContent=new Date().getFullYear();
+</script></body></html>
